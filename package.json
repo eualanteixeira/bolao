@@ -1,0 +1,13 @@
+{
+  "name": "bolao-facil",
+  "version": "14.3.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node local/iniciar.mjs",
+    "demo": "node local/demo.mjs",
+    "test": "node --test testes/calculo.test.mjs testes/api.test.mjs testes/persistencia.test.mjs",
+    "build": "node scripts/montar.mjs && node scripts/validate-artifact.mjs"
+  }
+}

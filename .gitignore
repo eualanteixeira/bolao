@@ -1,0 +1,17 @@
+dados-locais/
+.env
+.env.*
+.dev.vars
+.DS_Store
+node_modules/
+*.sqlite*
+wrangler.toml
+.wrangler/
+capturas/
+
+*.log
+*.db
+*.db-*
+*.pem
+*.key
+copias/

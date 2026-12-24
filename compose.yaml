@@ -1,0 +1,44 @@
+# Bolão Fácil na VPS. Passo a passo em docs/INSTALAR-NA-VPS.md.
+name: bolao-facil
+
+x-comum: &comum
+  image: bolao-facil:14.3
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: 5m, max-file: "3" } }
+
+services:
+  bolao:
+    <<: *comum
+    environment:
+      BOLAO_URL: https://${DOMINIO:?Preencha DOMINIO no arquivo .env}
+    volumes: [dados:/dados]
+    # Só a própria VPS alcança esta porta. Não troque 127.0.0.1 por 0.0.0.0.
+    ports: ["127.0.0.1:${PORTA:-8787}:8787"]
+
+  # Uma cópia do banco por dia, com os anexos, em /dados/copias. Guarda as 7 mais recentes.
+  copia:
+    <<: *comum
+    command: ["node", "local/copia.mjs", "--diaria"]
+    healthcheck: { disable: true }
+    volumes: [dados:/dados]
+    network_mode: none
+    depends_on: { bolao: { condition: service_healthy } }
+
+  # Opcional: túnel da Cloudflare. Só sobe com "--profile tunel" e TUNNEL_TOKEN no .env.
+  tunel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: { bolao: { condition: service_healthy } }
+
+volumes:
+  dados:
+    name: bolao-facil-dados

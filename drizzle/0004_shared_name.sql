@@ -1,0 +1,1 @@
+ALTER TABLE participants ADD COLUMN shared_name INTEGER NOT NULL DEFAULT 0;

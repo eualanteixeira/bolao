@@ -1,0 +1,1 @@
+ALTER TABLE boloes ADD COLUMN pix_holder TEXT NOT NULL DEFAULT '';

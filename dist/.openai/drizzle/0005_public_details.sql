@@ -1,0 +1,1 @@
+ALTER TABLE participants ADD COLUMN public_details INTEGER NOT NULL DEFAULT 0;

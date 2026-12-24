@@ -1,0 +1,15 @@
+# Exemplo para publicar em uma conta Cloudflare própria. Copie para wrangler.toml e preencha.
+# Nunca escreva o ADMIN_SETUP_TOKEN aqui: use "npx wrangler secret put ADMIN_SETUP_TOKEN".
+name = "bolao-facil"
+main = "dist/server/index.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bolao-facil"
+database_id = "SUBSTITUA_PELO_ID_DO_BANCO"
+migrations_dir = "drizzle"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "bolao-facil-comprovantes"
